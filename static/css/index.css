@@ -173,3 +173,147 @@ body {
 #interpolation-image-wrapper img {
   border-radius: 5px;
 }
+
+.proposal-figure {
+  height: 320px;
+  width: auto;
+  max-width: 100%;
+}
+
+.llada-mobile-label,
+.mobile-math-hint {
+  display: none;
+}
+
+/* Contain wide content on phones and tablets without changing laptop layouts. */
+@media screen and (max-width: 1023px) {
+  .column {
+    min-width: 0;
+  }
+
+  .proposal-figure {
+    height: auto;
+    max-height: 320px;
+  }
+
+  .proposal-figures {
+    flex-wrap: wrap;
+  }
+
+  .proposal-figures > .column {
+    max-width: 100%;
+  }
+
+  /* Keep math at a readable size; only the equation scrolls when it is wide.
+     Padding includes MathJax's superscripts, subscripts and underbraces. */
+  mjx-container[jax="CHTML"] {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+    padding: 0.15em 0;
+  }
+
+  .equation mjx-container[jax="CHTML"] {
+    padding: 0.5em 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title.title {
+    font-size: 2rem;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .publication-authors.is-size-5 {
+    font-size: 1rem !important;
+  }
+
+  .hero:not(.teaser) .hero-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.4rem;
+  }
+
+  .demo-video {
+    margin-top: 1.25rem;
+  }
+
+  .content.has-text-justified {
+    text-align: left !important;
+  }
+
+  .mobile-math-hint {
+    display: block;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: #666;
+    text-align: left;
+  }
+
+  /* These plots sit next to each other on desktop, and stack on phones. */
+  .training-figures > .column {
+    padding: 0.75rem !important;
+    text-align: center !important;
+  }
+
+  .training-figures img,
+  .training-figures p {
+    max-width: 100% !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .training-caption {
+    width: 100% !important;
+  }
+
+  #results .div-table th,
+  #results .div-table td {
+    padding: 0.45em 0.35em;
+  }
+
+  .protein-qual-table,
+  .protein-qual-table tbody,
+  .protein-qual-table tr,
+  .protein-qual-table td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .protein-qual-table td:first-child {
+    text-align: left !important;
+    padding: 0.75rem 0 0.25rem !important;
+  }
+
+  .llada-row.columns {
+    display: block;
+  }
+
+  .llada-header-row.columns {
+    display: none;
+  }
+
+  .llada-row.columns > .column.is-3 {
+    width: 100%;
+  }
+
+  .llada-mobile-label {
+    display: block;
+    margin-bottom: 0.4em;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .llada-row .llada-cell {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+}

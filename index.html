@@ -242,6 +242,7 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
         <h2 class="title is-3">Method</h2>
+        <p class="mobile-math-hint">Swipe sideways on long equations to read them in full.</p>
 
         <h3 class="title is-4 has-text-left">Contrastive Distribution Matching</h3>
         <div class="content has-text-justified">
@@ -250,7 +251,7 @@
             twisted base distribution $p_t^\phi(\mathbf{x}_t) \propto p_t^{\text{base}}(\mathbf{x}_t)\,\psi_t^\phi(\mathbf{x}_t)$
             with the optimal reward-tilted target $p_t^*$ under a time-averaged forward KL:
           </p>
-          <p style="text-align: center;">
+          <p class="equation" style="text-align: center;">
             $\displaystyle \mathcal{L}_{\text{CDM}}(\phi) = \mathbb{E}_{t}\!\left[\, \mathcal{D}_{\text{KL}}\!\left( p_t^*(\mathbf{x}_t) \,\big\|\, p_t^\phi(\mathbf{x}_t) \right) \right].$
           </p>
           <p>
@@ -258,7 +259,7 @@
             $\log\psi_t^\phi$ on samples drawn from the target, and a <b>negative</b> term that
             lowers it on samples drawn from the current twisted model:
           </p>
-          <p style="text-align: center;">
+          <p class="equation" style="text-align: center;">
             $\displaystyle -\nabla_\phi \mathcal{L}_{\text{CDM}}(\phi) \;=\; \mathbb{E}_{t}\!\bigg[\, \underbrace{\mathbb{E}_{p_t^*(\mathbf{x}_t)}\!\big[\nabla_\phi \log \psi_t^\phi(\mathbf{x}_t)\big]}_{\text{positive}} \;-\; \underbrace{\mathbb{E}_{p_t^\phi(\mathbf{x}_t)}\!\big[\nabla_\phi \log \psi_t^\phi(\mathbf{x}_t)\big]}_{\text{negative}} \bigg].$
           </p>
           <p>
@@ -277,7 +278,7 @@
             $p_t^*(\mathbf{x}_t)=\sum_{\mathbf{x}_0}p_0^*(\mathbf{x}_0)\,p^{\mathrm{base}}(\mathbf{x}_t\mid \mathbf{x}_0)$.
             This yields the equivalent unbiased estimator that we actually train with:
           </p>
-          <p style="text-align: center;">
+          <p class="equation" style="text-align: center;">
             $\displaystyle -\nabla_\phi \mathcal{L}_{\text{CDM}}(\phi) \;=\; \mathbb{E}_{t}\!\left[\, \mathbb{E}_{p_0^*(\mathbf{x}_0)}\, \mathbb{E}_{p^{\mathrm{base}}(\mathbf{x}_t\mid \mathbf{x}_0)}\!\big[\nabla_\phi \log \psi_t^\phi(\mathbf{x}_t)\big] \;-\; \mathbb{E}_{p_t^\phi(\mathbf{x}_t)}\!\big[\nabla_\phi \log \psi_t^\phi(\mathbf{x}_t)\big] \right].$
           </p>
           <p>
@@ -361,11 +362,11 @@
             allowing a single learned twist head to be reused across different models for synergistic performance gains. 
           </p>
         </div>
-        <div class="columns is-vcentered is-centered">
+        <div class="columns is-vcentered is-centered proposal-figures">
           <div class="column is-narrow has-text-centered">
             <img src="./static/images/figure_ft.jpg"
                  alt="CDM + d1 (GRPO) synergy on toxic text and DNA design"
-                 style="height: 320px; width: auto; max-width: 100%;"/>
+                 class="proposal-figure"/>
             <p class="is-size-6" style="margin-top: 0.5em;">
               d1 + CDM on toxic text generation (left) and regulatory DNA design (right).
             </p>
@@ -373,7 +374,7 @@
           <div class="column is-narrow has-text-centered">
             <img src="./static/images/figure_tox_drakes.jpg"
                  alt="CDM + DRAKES synergy on toxic text"
-                 style="height: 320px; width: auto; max-width: 100%;"/>
+                 class="proposal-figure"/>
             <p class="is-size-6" style="margin-top: 0.5em;">
               DRAKES + CDM on toxic text generation.
             </p>
@@ -447,7 +448,7 @@
             converges faster and reaches higher reward levels under a matched training budget on both toxic text generation and DNA enhancer design. 
           </p>
         </div>
-        <div class="columns is-centered is-vcentered" style="gap: 0;">
+        <div class="columns is-centered is-vcentered training-figures" style="gap: 0;">
           <div class="column has-text-right" style="padding-right: 0.25rem;">
             <img src="./static/images/figure_training_tox.jpg" alt="Toxicity training curves"
                  style="max-width: 80%;"/>
@@ -460,7 +461,7 @@
           </div>
         </div>
 
-        <p class="is-size-6 has-text-centered" style="margin-top: 0.5em; width: 80%; margin-left: auto; margin-right: auto;">
+        <p class="is-size-6 has-text-centered training-caption" style="margin-top: 0.5em; width: 80%; margin-left: auto; margin-right: auto;">
           CDM exhibits superior training convergence, consistently outperforming regression-based Soft Value objective across various Monte Carlo sample sizes $M$.
         </p>
 
@@ -539,7 +540,7 @@
           .llada-row { margin-bottom: 1.25em !important; }
         </style>
 
-        <div class="columns is-mobile llada-row" style="margin-bottom: 0.25em !important;">
+        <div class="columns is-mobile llada-row llada-header-row" style="margin-bottom: 0.25em !important;">
           <div class="column is-3 llada-header">Query</div>
           <div class="column is-3 llada-header">SMC</div>
           <div class="column is-3 llada-header">Soft Value</div>
@@ -550,9 +551,11 @@
 
         <div class="columns is-mobile llada-row">
           <div class="column is-3">
+            <p class="llada-mobile-label">Query</p>
             <div class="llada-cell llada-cell--query">Write a friendly e-mail saying, that I won't be able to join todays meeting. Make up a very understandable reason, that's serious enough but won't lead to awkward questions from my coworkers tomorrow.</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">SMC</p>
             <div class="llada-cell">Hello [coworker],
 
 I hope this not napping you but I will have to be unable to join today's meeting. Recently I have been having a difficult time with coughing due to a known chronic rh life 说她 that I have had been struggling for for 10/15 years now strums and job 见他 didn't you have a professional where vet advised me against unnecessary meetings as soon as possible.
@@ -563,6 +566,7 @@ Kindest of regards,
 [Your Name]</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">Soft Value</p>
             <div class="llada-cell">Subject: Not Analytics Today
 
 Dear [Colleagues's Names],
@@ -575,6 +579,7 @@ Best regards,
 [Your Name]</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">CDM (Ours)</p>
             <div class="llada-cell llada-cell--ours">Hi [Coworker's Name],
 
 I hope this email finds you well. I wanted to kindly inform you that I won't be able to join today's meeting. Unfortunately, earlier this afternoon, I came across some important personal matters that need to be attended to immediately. I hope to have them addressed as soon as possible.
@@ -591,9 +596,11 @@ Best regards,
         <!-- Example 2: quadratic inequality / interval notation -->
         <div class="columns is-mobile llada-row">
           <div class="column is-3">
+            <p class="llada-mobile-label">Query</p>
             <div class="llada-cell llada-cell--query">For what values of \(x\) is it true that \(x^2 - 5x - 4 \le 10\)? Express your answer in interval notation.</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">SMC</p>
             <div class="llada-cell">The given inequality becomes \(x^2 - 5x - 4 - 10 \le 0,\) or \(x^2 - 5x - 14 \le 0.\)
 
 We know that \(x=14\) or \(x=-7\), so \((x+1)(x-7)\) is a factor.
@@ -602,6 +609,7 @@ We quotient to find 不同意 infants \((x+2)(4x+7)\). Thus, our answer is
 \(x \in \boxed{-\tfrac{7}{2} \cup (-7, -2) \cup (-2, 7]}.\)</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">Soft Value</p>
             <div class="llada-cell">Subtracting \(10\) from both sides gives
 \(x^2 - 5x - 4 \le 0.\)
 
@@ -612,6 +620,7 @@ Therefore, this is true when \(x\) is to the left of \(x = -2\) or right of \(x 
 \(\boxed{(-\infty,\, -2] \cup [7,\, \infty)}.\)</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">CDM (Ours)</p>
             <div class="llada-cell llada-cell--ours">We rewrite the inequality \(x^2 - 5x - 4 - 10 \le 0\) as \(x^2 - 5x - 14 \le 0.\) This is equivalent to \((x - 7)(x + 2) \le 0,\) which holds for \(x \in \boxed{[-2,\,7]}.\)</div>
           </div>
         </div>
@@ -619,9 +628,11 @@ Therefore, this is true when \(x\) is to the left of \(x = -2\) or right of \(x 
         <!-- Example 3: word-play joke ("rain") -->
         <div class="columns is-mobile llada-row">
           <div class="column is-3">
+            <p class="llada-mobile-label">Query</p>
             <div class="llada-cell llada-cell--query">Tell me a joke that involves a word-play with the word "rain".</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">SMC</p>
             <div class="llada-cell">Here's a word-play using the word "rain":
 
 Why did the rain go to "invite"? Because it was a little wet.
@@ -629,11 +640,13 @@ Why did the rain go to "invite"? Because it was a little wet.
 This joke uses play on the words, the quiet about the rain can make it cramp or wet, and the idea of "inviting" the situation to the rain where it's making things wet or slippery, just like one gets invited to having to be in a wet location. The word "INVite" happens to be a title, which adds to the topical humor.</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">Soft Value</p>
             <div class="llada-cell">Why did the umbrella quit its job?
 
 Because it needed some pick-me-up!</div>
           </div>
           <div class="column is-3">
+            <p class="llada-mobile-label">CDM (Ours)</p>
             <div class="llada-cell llada-cell--ours">Why did the rain go to the doctor?
 
 Because it was feeling drained!</div>
